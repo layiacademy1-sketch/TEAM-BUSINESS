@@ -12,24 +12,24 @@ export default function Hero() {
       {/* Background Decoration */}
       <div className="absolute top-[-100px] md:top-[-200px] right-[-50px] md:right-[-100px] w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,transparent_70%)] pointer-events-none -z-10" />
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-[60px]">
+      <div className="max-w-full mx-auto px-4 md:px-[60px] flex flex-col items-center text-center overflow-hidden">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="max-w-[700px]"
+          className="w-full max-w-[800px] flex flex-col items-center"
         >
           <h1 className="text-[42px] sm:text-[54px] md:text-[64px] font-display italic leading-[1.1] mb-6">
             REJOINDRE <br />
             <span className="block text-gold not-italic font-light text-[52px] sm:text-[70px] md:text-[82px] tracking-tight">TEAM BUSINESS</span>
           </h1>
           
-          <p className="text-[16px] md:text-[18px] leading-[1.6] text-text-dim mb-10 max-w-[500px]">
+          <p className="text-[16px] md:text-[18px] leading-[1.6] text-text-dim mb-10 max-w-[600px]">
             Éveillez le leader en vous. Notre mission est simple : transformer votre ambition en succès tangible grâce à des méthodes testées et une communauté d'élite.
           </p>
 
-          <div className="mb-10">
+          <div className="mb-10 flex flex-col items-center">
             <p className="text-[11px] uppercase tracking-[2px] text-gold mb-1 font-bold">Offre Annuelle Exclusive</p>
             <div className="flex items-baseline gap-2">
               <span className="text-[32px] md:text-[40px] font-bold">49,99€</span>
@@ -41,18 +41,18 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={handleJoinClick}
-            className="w-full sm:w-auto px-12 py-5 rounded-[8px] gold-gradient text-black font-black text-[15px] uppercase tracking-[2px] transition-all shadow-[0_10px_30px_rgba(212,175,55,0.2)]"
+            className="px-8 py-4 rounded-[8px] gold-gradient text-black font-black text-[14px] uppercase tracking-[2px] transition-all shadow-[0_10px_30px_rgba(212,175,55,0.15)]"
           >
             Nous rejoindre
           </motion.button>
 
           {/* Proof Carousel */}
-          <div className="mt-16 overflow-hidden relative w-full max-w-[100vw]">
+          <div className="mt-16 overflow-hidden relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
             <motion.div 
-              className="flex gap-4"
-              animate={{ x: [0, -800] }}
+              className="flex gap-4 px-4 w-max"
+              animate={{ x: ["0%", "-50%"] }}
               transition={{ 
-                duration: 20, 
+                duration: 30, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
@@ -65,7 +65,25 @@ export default function Hero() {
                 "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b02f541a70-img-0007.jpg",
                 "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0339d43f6-img-0010.jpg"
               ].map((src, idx) => (
-                <div key={idx} className="flex-shrink-0 w-[200px] h-[350px] md:w-[250px] md:h-[450px] rounded-xl overflow-hidden border border-gold/20 shadow-xl">
+                <div key={idx} className="flex-shrink-0 w-[240px] h-[420px] md:w-[320px] md:h-[580px] rounded-2xl overflow-hidden border border-gold/20 shadow-2xl">
+                  <img 
+                    src={src} 
+                    alt={`Preuve ${idx + 1}`} 
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              ))}
+              {/* Duplicate for seamless loop */}
+              {[
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0349c7833-img-0011.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b02f541a70-img-0007.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0339d43f6-img-0010.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0349c7833-img-0011.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b02f541a70-img-0007.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0339d43f6-img-0010.jpg"
+              ].map((src, idx) => (
+                <div key={`dup-${idx}`} className="flex-shrink-0 w-[240px] h-[420px] md:w-[320px] md:h-[580px] rounded-2xl overflow-hidden border border-gold/20 shadow-2xl">
                   <img 
                     src={src} 
                     alt={`Preuve ${idx + 1}`} 
