@@ -83,7 +83,7 @@ export default function App() {
       <footer className="py-8 border-t border-white/5 bg-black mt-auto">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <p className="text-[10px] text-gray-600 tracking-[3px] uppercase">
-            © 2024 TEAM BUSINESS — EXCELLENCE & RÉUSSITE
+            © 2026 TEAM BUSINESS — EXCELLENCE & RÉUSSITE
           </p>
         </div>
       </footer>

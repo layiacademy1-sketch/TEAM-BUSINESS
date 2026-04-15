@@ -45,6 +45,37 @@ export default function Hero() {
           >
             Nous rejoindre
           </motion.button>
+
+          {/* Proof Carousel */}
+          <div className="mt-16 overflow-hidden relative w-full max-w-[100vw]">
+            <motion.div 
+              className="flex gap-4"
+              animate={{ x: [0, -800] }}
+              transition={{ 
+                duration: 20, 
+                repeat: Infinity, 
+                ease: "linear" 
+              }}
+            >
+              {[
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0349c7833-img-0011.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b02f541a70-img-0007.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0339d43f6-img-0010.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0349c7833-img-0011.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b02f541a70-img-0007.jpg",
+                "https://image.noelshack.com/fichiers/2026/16/3/1776254341-665b0339d43f6-img-0010.jpg"
+              ].map((src, idx) => (
+                <div key={idx} className="flex-shrink-0 w-[200px] h-[350px] md:w-[250px] md:h-[450px] rounded-xl overflow-hidden border border-gold/20 shadow-xl">
+                  <img 
+                    src={src} 
+                    alt={`Preuve ${idx + 1}`} 
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              ))}
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* Features - Mobile optimized grid */}
