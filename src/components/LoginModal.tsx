@@ -15,11 +15,11 @@ export default function LoginModal({ isOpen, onClose, onLogin }: LoginModalProps
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name === 'Mathieu' && password === '0612') {
+    if (name === 'DJOUMOI' && password === '1212') {
       onLogin(name);
       onClose();
     } else {
-      setError('Identifiants incorrects. Indice: Mathieu / 0612');
+      setError('Identifiants incorrects. Indice: DJOUMOI / 1212');
     }
   };
 
